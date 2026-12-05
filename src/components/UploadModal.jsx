@@ -16,7 +16,8 @@ function splitIntoChunks(rawText, docTitle, category) {
   const merged = [];
   for (let i = 0; i < blocks.length; i++) {
     const current = blocks[i];
-    const isShortHeading = /^#{1,3}\s+/.test(current) && current.split('\n').length === 1 && i + 1 < blocks.length;
+    const isShortHeading =
+      /^#{1,3}\s+/.test(current) && current.split('\n').length === 1 && i + 1 < blocks.length;
     if (isShortHeading) {
       merged.push(`${current}\n${blocks[i + 1]}`);
       i += 1;
@@ -27,7 +28,10 @@ function splitIntoChunks(rawText, docTitle, category) {
 
   const timestamp = Date.now();
   return merged.map((block, index) => {
-    const lines = block.split('\n').map((l) => l.trim()).filter(Boolean);
+    const lines = block
+      .split('\n')
+      .map((l) => l.trim())
+      .filter(Boolean);
     let sectionTitle = `Section ${index + 1}`;
     let content = block;
 
@@ -113,39 +117,39 @@ export default function UploadModal({ isOpen, onClose, onAddChunks }) {
     : 0;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
-      <div className="w-full max-w-2xl rounded-2xl bg-white shadow-2xl border border-slate-200 overflow-hidden">
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100 bg-slate-50/70">
-          <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-lg bg-indigo-100 text-indigo-600">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#191A23]/60 backdrop-blur-xs p-4">
+      <div className="w-full max-w-2xl rounded-3xl bg-white border-[1.5px] border-[#191A23] shadow-[0_6px_0_#191A23] overflow-hidden">
+        <div className="flex items-center justify-between px-6 py-4 border-b-[1.5px] border-[#191A23] bg-[#F3F3F3]">
+          <div className="flex items-center gap-3">
+            <div className="p-2.5 rounded-xl bg-[#B9FF66] border-[1.5px] border-[#191A23] text-[#191A23]">
               <Upload className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-lg font-semibold text-slate-900">Upload Campus Document</h2>
-              <p className="text-xs text-slate-500">
+              <h2 className="text-lg font-bold text-[#191A23]">Upload Campus Document</h2>
+              <p className="text-xs text-[#191A23]/70">
                 Auto-chunks paragraphs & headings into searchable policy sections
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer"
+            className="w-9 h-9 rounded-full border-[1.5px] border-[#191A23] bg-white text-[#191A23] hover:bg-[#B9FF66] flex items-center justify-center transition-colors cursor-pointer"
             aria-label="Close modal"
           >
-            <X className="w-5 h-5" />
+            <X className="w-4 h-4" />
           </button>
         </div>
 
         <form onSubmit={handleSubmit} className="p-6 space-y-4">
           {error && (
-            <div className="p-3 rounded-lg bg-rose-50 border border-rose-200 text-sm text-rose-700">
+            <div className="p-3.5 rounded-2xl bg-[#191A23] text-[#B9FF66] border-[1.5px] border-[#191A23] text-sm font-medium">
               {error}
             </div>
           )}
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+              <label className="block text-xs font-bold uppercase tracking-wider text-[#191A23] mb-1.5">
                 Document Title
               </label>
               <input
@@ -153,18 +157,18 @@ export default function UploadModal({ isOpen, onClose, onAddChunks }) {
                 value={docTitle}
                 onChange={(e) => setDocTitle(e.target.value)}
                 placeholder="e.g., Bus Transport & Parking Circular"
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none"
+                className="w-full rounded-xl border-[1.5px] border-[#191A23] bg-[#F3F3F3] px-3.5 py-2.5 text-sm text-[#191A23] placeholder:text-[#191A23]/45 focus:bg-white focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+              <label className="block text-xs font-bold uppercase tracking-wider text-[#191A23] mb-1.5">
                 Category
               </label>
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none"
+                className="w-full rounded-xl border-[1.5px] border-[#191A23] bg-[#F3F3F3] px-3.5 py-2.5 text-sm font-medium text-[#191A23] focus:bg-white focus:outline-none cursor-pointer"
               >
                 {CATEGORIES.map((cat) => (
                   <option key={cat} value={cat}>
@@ -176,11 +180,11 @@ export default function UploadModal({ isOpen, onClose, onAddChunks }) {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+            <label className="block text-xs font-bold uppercase tracking-wider text-[#191A23] mb-1.5">
               Upload .txt or .md File (Optional)
             </label>
-            <label className="flex items-center justify-center gap-2.5 px-4 py-3 rounded-xl border-2 border-dashed border-slate-300 hover:border-indigo-400 hover:bg-indigo-50/40 transition-colors cursor-pointer text-sm text-slate-600">
-              <FileText className="w-4 h-4 text-indigo-500" />
+            <label className="flex items-center justify-center gap-2.5 px-4 py-3 rounded-2xl border-[1.5px] border-dashed border-[#191A23] bg-[#F3F3F3] hover:bg-[#B9FF66]/40 transition-colors cursor-pointer text-sm font-medium text-[#191A23]">
+              <FileText className="w-4 h-4 text-[#191A23]" />
               <span>{fileName ? `Loaded: ${fileName}` : 'Choose a .txt or .md notice file'}</span>
               <input
                 type="file"
@@ -193,22 +197,22 @@ export default function UploadModal({ isOpen, onClose, onAddChunks }) {
 
           <div>
             <div className="flex items-center justify-between mb-1.5">
-              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600">
+              <label className="block text-xs font-bold uppercase tracking-wider text-[#191A23]">
                 Or Paste Raw Notice Text
               </label>
               {previewCount > 0 && (
-                <span className="inline-flex items-center gap-1 text-xs font-medium text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-full">
+                <span className="inline-flex items-center gap-1 text-xs font-bold text-[#191A23] bg-[#B9FF66] border border-[#191A23] px-2.5 py-0.5 rounded-full">
                   <Sparkles className="w-3 h-3" />
                   Will split into {previewCount} {previewCount === 1 ? 'section' : 'sections'}
                 </span>
               )}
             </div>
             <textarea
-              rows={7}
+              rows={6}
               value={rawText}
               onChange={(e) => setRawText(e.target.value)}
               placeholder={`# Section Heading\nPaste policy paragraphs here separated by blank lines.\n\nEach paragraph or heading becomes a numbered searchable chunk.`}
-              className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none font-mono"
+              className="w-full rounded-2xl border-[1.5px] border-[#191A23] bg-[#F3F3F3] px-3.5 py-2.5 text-sm text-[#191A23] placeholder:text-[#191A23]/45 focus:bg-white focus:outline-none font-mono"
             />
           </div>
 
@@ -216,13 +220,13 @@ export default function UploadModal({ isOpen, onClose, onAddChunks }) {
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer"
+              className="px-5 py-2.5 rounded-xl text-sm font-semibold text-[#191A23] bg-white border-[1.5px] border-[#191A23] hover:bg-[#F3F3F3] transition-colors cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="px-5 py-2 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 shadow-sm transition-colors cursor-pointer"
+              className="px-6 py-2.5 rounded-xl text-sm font-semibold text-white bg-[#191A23] border-[1.5px] border-[#191A23] hover:bg-[#B9FF66] hover:text-[#191A23] transition-colors cursor-pointer"
             >
               Add to Knowledge Base
             </button>
